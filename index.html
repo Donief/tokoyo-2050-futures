@@ -147,6 +147,11 @@ h2{font-weight:600}
 @media(max-width:600px){.asks div{grid-template-columns:minmax(0,1fr)}}
 .tag,.cell .id,.num{font-family:"EB Garamond","Zen Kaku Gothic New",serif;letter-spacing:.04em}
 h1,h2,h3{color:var(--night)}
+.card.ext h3{font-family:"Shippori Mincho B1",serif;font-size:21px;line-height:1.5;color:var(--night)}
+.card.ext .ask{font-family:"Shippori Mincho B1",serif;font-weight:600;font-size:17px;line-height:1.7;color:var(--ai);margin:8px 0 0;padding-left:12px;border-left:3px solid var(--yam)}
+.card.ext h3,.card.ext .ask{text-wrap:balance;word-break:auto-phrase}
+.card.ext p{word-break:auto-phrase}
+#topScenes{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 </style>
 </head>
 <body>
@@ -163,15 +168,16 @@ h1,h2,h3{color:var(--night)}
 <section class="view" id="v-top">
   <div class="band sea"><div class="in">
     <div class="seahead">
-      <h1>長く生きられるとしたら、<br>どう生きたいか。</h1>
-      <p>2050年頃の暮らしを、六つのテーマで描き分けます。海図の島を押すと、そのテーマの三つの世界が表示されます。</p>
+      <h1>もしも、誰もが150歳まで<br>生きられるとしたら。</h1>
+      <p>2050年頃、老化を遅らせる技術が広がっても、暮らしを支える仕組みが今のままだったら、何が起きるか。極端な場面を描いて考えます。六つのテーマで描き分けます。海図の島を押すと、そのテーマの三つの世界が表示されます。</p>
     </div>
     <div class="fig" id="chart" aria-label="いま（2026年）から六つのテーマへ向かう海図"></div>
     <div class="btns"><a class="btn main" href="#themes">六つのテーマを見る</a><a class="btn" href="#branches">分岐と兆しを見る</a><a class="btn" href="#join">未来を描く会に参加する</a></div>
   </div></div>
   <div class="band"><div class="in">
-    <div class="kick">2050年の場面から</div>
-    <h2 style="font-size:28px;margin-bottom:18px">同じ人の暮らしが、仕組み一つで分かれる。</h2>
+    <div class="kick">2050年の極端な場面から</div>
+    <h2 style="font-size:28px;margin-bottom:6px">極端にすると見えてくる、六つの場面。</h2>
+    <p class="note" style="color:var(--sub);margin:0 0 18px">考えるために極端にした例で、未来の予測ではありません。人物はすべて架空です。</p>
     <div class="grid" id="topScenes"></div>
   </div></div>
   <div class="band"><div class="in">
@@ -450,9 +456,10 @@ function drawChart(){
 new ResizeObserver(drawChart).observe(chart);
 
 /* top scenes */
-$('topScenes').innerHTML=[['A','fall'],['B','fall'],['E','ctrl']].map(([a,w])=>{const t=TH.find(x=>x.id===a),x=t.w[w];
-  return `<article class="card"><div class="tag">${esc(t.t)}・${w==='fall'?'崩壊':'統制'}</div><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p><p class="q"><button class="link" data-a="${a}" data-w="${w}">このテーマの三つの世界を見る</button></p></article>`}).join('');
-$('topScenes').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{st.th=b.dataset.a;st.w=b.dataset.w;location.hash='#themes'});
+const EXT=[{"a": "A", "h": "122歳の母を、98歳の娘が介護する", "p": "母は老化を遅らせる薬を20年飲み続け、自分の足で歩ける。ただ、物忘れが少しずつ増えている。世話をする長女は98歳で、自分も週に3回通院している。孫たちは70代で、まだ仕事を辞められない。", "q": "支える側も支えられる側も100歳前後になったとき、誰が誰を支えるのか。"}, {"a": "B", "h": "夫婦で歩くと、父と娘に間違えられる", "p": "2030年、ともに50歳のとき、妻は老化を遅らせる薬を飲み始め、夫は飲まないと決めた。20年たち、妻は50代に見え、夫は年相応に老いた。店で「お父さんですか」と聞かれるのは、いつも妻のほうだ。夫は最近、自分が先に死ぬことを前提に話すようになった。", "q": "一緒に年を取れない相手と、どう暮らすか。"}, {"a": "C", "h": "110歳で、4回目の職業訓練を受ける", "p": "元は工場の技術者で、65歳、80歳、95歳と、3回仕事を変えてきた。年金は100歳から支給されるが、それだけでは暮らせない。職業訓練の教室では、隣の席に25歳の若者が座り、講師は60歳だ。", "q": "100年以上働ける体があるとき、何のために働くか。"}, {"a": "D", "h": "亡くなった創業者の分身が、取締役会で反対する", "p": "創業者は5年前に亡くなった。生前に作らせた分身（本人に似せたAI）は、いまも取締役会に出て、本人そっくりの口調で意見を言う。新しい事業の案に、分身だけが反対した。分身を止める権限が誰にあるのかは、まだ決まっていない。", "q": "亡くなった人の声は、いつまで決定に加わってよいか。"}, {"a": "E", "h": "元気なまま、140歳で薬をやめると決める", "p": "体に大きな病気はない。老化を遅らせる薬をやめれば、数年で老いが進むと医師は言う。子どもたちは反対し、役所は理由を確かめる面談を3回求めてきた。本人の答えは「もう十分に生きた」だけだ。", "q": "薬をやめて自然に老いることを、誰が決めるのか。"}, {"a": "F", "h": "薬の工場が止まり、1万人の老いがまた進み始める", "p": "老化を遅らせる薬を作る会社が、採算が合わないとして撤退した。代わりの薬は、まだ承認されていない。飲み続けてきた1万人の体では、手元の薬が尽きた日から、遅らせていた老いがまた進み始める。", "q": "一度届いた薬が届かなくなったとき、その後を誰が引き受けるか。"}];
+$('topScenes').innerHTML=EXT.map(c=>{const t=TH.find(x=>x.id===c.a);
+  return `<article class="card ext"><div class="tag">${c.a}　${esc(t.t)}</div><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p><p class="ask">${esc(c.q)}</p><p class="q"><button class="link" data-a="${c.a}">このテーマの三つの世界を見る</button></p></article>`}).join('');
+$('topScenes').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{st.th=b.dataset.a;location.hash='#themes'});
 
 /* vision */
 function drawVision(){
