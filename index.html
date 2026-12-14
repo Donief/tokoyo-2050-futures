@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>長寿の未来図 仮説サイト</title>
+<meta name="claude:search" content="長く生きる未来を、望む姿と六つのテーマの十八の世界、分岐と兆し、定点観測の指標で示す、財団のサイトの試作です。海図の島を押すと、そのテーマの三つの世界が表示される。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=EB+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a foundation's public face, still a draft
+   IDEA a sea chart toward 常世 (the land beyond the sea): you sail from today to four islands, the four worlds of 2050
+   PICTURE a night-sea chart with four islands placed on the two axes, a small boat at "today"; islands open their world
+   COLOUR follows the logo spec (2026-10-21) shared with the pamphlet and tokoyo-futures.org: paper #FCF9F2, text #1B2A33, indigo #165E83 for small fills, deep indigo #0E3A52 for type only, yamabuki #F8B500 as dots and thin marks
+   TYPE Shippori Mincho B1 for titles (the logo face), Zen Kaku Gothic New for text
+   LAYOUT laptop: chart full width under a quiet title strip, nav one line; phone: title, chart, then buttons */
+:root{color-scheme:light;--bg:#FEFDFB;--card:#FFFFFF;--ink:#1B2A33;--sub:#55615F;--ai:#165E83;--night:#0E3A52;--fill:#165E83;--sea:#F8F6F2;--yam:#F8B500;--yamt:#9C6B00;--rule:#E2DED6;--mist:#F6F4F0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Shippori Mincho B1",serif;font-weight:800;letter-spacing:-.01em;line-height:1.3;margin:0}
+a{color:var(--ai)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:9}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.logo{font-family:"Shippori Mincho B1",serif;font-weight:600;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;letter-spacing:.06em}.logo img{display:block}.logo small{margin-left:4px}
+.logo small{font:500 12px "Zen Kaku Gothic New";color:var(--sub);margin-left:8px}
+nav{display:flex;flex-wrap:wrap;gap:2px 4px;margin-left:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 9px;border-radius:4px;white-space:nowrap}
+nav a:hover{background:var(--mist)}
+nav a[aria-current=page]{color:var(--ai);box-shadow:inset 0 -2px 0 var(--yam)}
+.draft{background:var(--mist);color:var(--sub);font-size:13px;text-align:center;padding:6px 16px}
+.view[hidden]{display:none}
+.lead{font-size:clamp(28px,4.4vw,48px);color:var(--ink)}
+.kick{color:var(--ai);font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.kick::before{content:"";width:9px;height:9px;background:var(--yam)}
+.muted{color:var(--sub)}
+.sea{background:var(--sea);color:var(--ink)}
+.sea .in{display:grid;gap:18px}
+.seahead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
+.seahead h1{color:var(--night);font-size:clamp(25px,4.6vw,52px);max-width:16em}
+.seahead p{max-width:30em;color:var(--sub);margin:0}
+.fig{position:relative;min-height:clamp(340px,46vw,520px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.island{cursor:pointer}
+.island:focus{outline:none}
+.island:hover .ring,.island:focus .ring{stroke:var(--yam);stroke-width:2.5}
+svg text{font-family:"Zen Kaku Gothic New",sans-serif}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--ai);color:var(--ai);background:transparent;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--ai);border-color:var(--ai);color:#fff}
+.sea .btn{background:transparent;color:var(--ai);border-color:var(--ai)}
+.sea .btn.main{background:var(--ai);color:#fff;border-color:var(--ai)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{border:1px solid var(--rule);border-radius:6px;padding:18px 18px 16px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.card .tag{font-size:13px;color:var(--yamt);font-weight:700}
+.card h3{font-size:20px}
+.card p{margin:0}
+.card .q{margin-top:auto;padding-top:10px;border-top:1px solid var(--rule);color:var(--ai);font-weight:500}
+.card button.link{all:unset;cursor:pointer;color:var(--ai);font-size:14px}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.quad{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+.ax{font-size:13px;color:var(--sub);display:flex;align-items:center;justify-content:center;text-align:center}
+.axv{writing-mode:vertical-rl;padding:0 2px}
+.cell{border:1px solid var(--rule);border-radius:6px;padding:14px;background:var(--card);text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.cell:hover{border-color:var(--ai)}
+.cell[aria-pressed=true]{border-color:var(--ai);box-shadow:inset 0 0 0 2px var(--ai)}
+.cell b{font-family:"Shippori Mincho B1",serif;font-size:19px}
+.cell span{font-size:14px;color:var(--sub);line-height:1.6}
+.detail{border-left:3px solid var(--yam);padding-left:20px;display:grid;gap:14px}
+.detail h3{font-size:clamp(24px,3vw,34px)}
+.times{display:flex;flex-wrap:wrap;gap:6px}
+.times button{font:500 14px "Zen Kaku Gothic New";padding:8px 14px;border-radius:20px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.times button[aria-pressed=true]{background:var(--fill);color:#fff;border-color:var(--fill)}
+dl{margin:0;display:grid;gap:10px}
+dt{font-size:13px;color:var(--yamt);font-weight:700}
+dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 14px "Zen Kaku Gothic New";padding:7px 12px;border-radius:4px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+.filters{display:grid;gap:10px;margin-bottom:20px}
+.books{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.book{aspect-ratio:3/4;background:var(--mist);color:var(--ink);border:1px solid var(--rule);border-radius:3px 8px 8px 3px;padding:20px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 4px 0 0 var(--yam)}
+.book .no{color:var(--yam);font-size:13px;font-weight:700}
+.book h3{color:#fff;font-size:22px}
+.book p{margin:0;font-size:14px;color:#c9d8e2;line-height:1.65}
+.book .st{margin-top:auto;font-size:13px;color:#9fb8c8;border-top:1px solid #2c5670;padding-top:8px}
+textarea{width:100%;min-height:110px;font:16px/1.6 "Zen Kaku Gothic New";padding:12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+label{font-weight:700;display:block;margin-bottom:6px}
+.steps{display:grid;gap:0;border-top:1px solid var(--rule)}
+.steps div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.steps b{color:var(--ai);white-space:nowrap}
+footer{background:var(--mist);color:var(--sub);font-size:14px;border-top:1px solid var(--rule)}
+footer .in{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+footer b{color:var(--ink);font-family:"Shippori Mincho B1",serif;font-size:18px}
+footer a{color:var(--ai)}
+@media(max-width:600px){nav{margin-left:0}nav a{font-size:13px;padding:5px 7px}.steps div{grid-template-columns:minmax(0,1fr);gap:2px}.quad .cell span{display:none}}
+@media(prefers-reduced-motion:reduce){.bob{animation:none!important}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.tabs button{font:700 15px "Zen Kaku Gothic New";padding:9px 16px;border-radius:4px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--fill);color:#fff;border-color:var(--fill)}
+.tabs button.empty{border-style:dashed;color:var(--sub)}
+.scene{font-size:17px;line-height:1.9;margin:0}
+.fix{background:var(--mist);border-radius:6px;padding:14px 16px;font-size:15px;display:grid;gap:6px}
+.fix b{color:var(--ai)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid var(--rule);padding:9px 8px;text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--sub);font-weight:700}
+.tbl td.v{font-weight:700;color:var(--ink);white-space:nowrap}
+.tblwrap{overflow-x:auto}
+.br{border:1px solid var(--rule);border-radius:6px;padding:16px 18px;display:grid;gap:8px}
+.br h3{font-size:19px}
+.br p{margin:0}
+.lab{display:inline-block;font-size:12px;font-weight:700;color:var(--yamt);margin-right:6px}
+.tech{display:grid;gap:12px}
+.tech div{border-left:3px solid var(--rule);padding-left:14px}
+.tech b{font-family:"Shippori Mincho B1",serif;font-size:18px}
+.note{font-size:13px;color:var(--sub)}
+
+/* v4: boxes and filled buttons (v2) + mincho for reading text (v3) */
+p,dd,li,span,h1,h2,h3,label,.draft,.fix div,.note{text-wrap:pretty}
+.fix b,#thTech b{display:block;margin-bottom:2px}
+body{line-height:1.85}
+.lead{font-size:clamp(30px,4.6vw,54px);font-weight:600;letter-spacing:.01em}
+h2{font-weight:600}
+.card h3,.br h3{font-weight:600}
+.cell b{font-weight:600}
+.detail h3{font-weight:600}
+.scene{font-family:"Shippori Mincho B1",serif;font-weight:600;font-size:clamp(17px,1.6vw,20px);line-height:2}
+.tbl th{border-bottom:1px solid var(--ink)}
+.tbl td.v{font-family:"Shippori Mincho B1",serif;font-size:16px}
+.ask{font-family:"Shippori Mincho B1",serif;font-weight:600;font-size:clamp(20px,2.2vw,26px);line-height:1.6;margin:0}
+.asks{display:grid;gap:12px}
+.asks div{border:1px solid var(--rule);border-radius:6px;padding:16px 20px;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 24px}
+.asks span{font-size:13px;color:var(--sub);padding-top:6px}
+.adds{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.adds div{border:1px solid var(--rule);border-radius:6px;padding:18px}
+.adds b{font-family:"Shippori Mincho B1",serif;font-size:20px;font-weight:600;display:block;margin-bottom:6px;line-height:1.5}
+.adds p{margin:0;color:var(--sub);font-size:15px}
+.you{margin-top:6px;border:1px solid var(--rule);border-left:3px solid var(--yam);border-radius:6px;padding:14px 16px}
+@media(max-width:600px){.asks div{grid-template-columns:minmax(0,1fr)}}
+.tag,.cell .id,.num{font-family:"EB Garamond","Zen Kaku Gothic New",serif;letter-spacing:.04em}
+h1,h2,h3{color:var(--night)}
+</style>
+</head>
+<body>
+
+<div class="draft">試作（2026年12月）。望む姿、世界、分岐はどれも仮説で、まだ誰の声も通していません。場面の人物はすべて架空です。</div>
+<header><div class="in">
+  <a class="logo" href="#top"><img src="data:image/png;base64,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" alt="" width="34" height="25">常世未来財団<small>長寿の未来図</small></a>
+  <nav id="nav">
+    <a href="#top">はじめに</a><a href="#vision">望む未来</a><a href="#themes">六つのテーマ</a><a href="#branches">分岐と兆し</a><a href="#questions">問い</a><a href="#tech">技術</a><a href="#report">報告書</a><a href="#join">参加する</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="view" id="v-top">
+  <div class="band sea"><div class="in">
+    <div class="seahead">
+      <h1>長く生きられるとしたら、<br>どう生きたいか。</h1>
+      <p>2050年頃の暮らしを、六つのテーマで描き分けます。海図の島を押すと、そのテーマの三つの世界が表示されます。</p>
+    </div>
+    <div class="fig" id="chart" aria-label="いま（2026年）から六つのテーマへ向かう海図"></div>
+    <div class="btns"><a class="btn main" href="#themes">六つのテーマを見る</a><a class="btn" href="#branches">分岐と兆しを見る</a><a class="btn" href="#join">未来を描く会に参加する</a></div>
+  </div></div>
+  <div class="band"><div class="in">
+    <div class="kick">2050年の場面から</div>
+    <h2 style="font-size:28px;margin-bottom:18px">同じ人の暮らしが、仕組み一つで分かれる。</h2>
+    <div class="grid" id="topScenes"></div>
+  </div></div>
+  <div class="band"><div class="in">
+    <div class="kick">この調査が加える論点</div>
+    <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:26px;max-width:22em">国の科学技術予測調査が描いた2050年の姿に、長く生きることに特有の問いを加える。</h2>
+    <div class="adds" id="adds"></div>
+  </div></div>
+  <div class="band" style="background:var(--mist)"><div class="in two">
+    <div><div class="kick">この調査について</div><h2 style="font-size:28px">未来を描いてから、選ぶ。</h2></div>
+    <div>
+      <p style="margin-top:0">変化が起きてから慌てるのではなく、望む姿（ビジョン）とありうる姿（シナリオ）を先に描き、一人ひとりが選べるようにします。国の科学技術予測調査では、老いや病や死から人を解放する技術をめぐって、人間像や死生観を捉え直すという課題が、2040年頃に実現すると見込まれています。財団は、その時期より前に、考えるための材料を用意します。</p>
+      <p>この調査は予測ではありません。どんな条件のとき、誰の望みがかない、誰の恐れていたことが起きるかを並べる研究です。長く生きたいという声も、長く生きたくないという声も、ほとんどが「健康なら」「この人がいるなら」と条件つきで語られます。</p>
+      <p>完成したものを出すのではなく、まず大まかな枠組みを示し、多くの人に加わってもらいながら、この調査を形にしていきます。2027年4月8日の会で、その途中の姿を初めてお見せします。</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="view" id="v-vision" hidden><div class="band"><div class="in">
+  <div class="kick">望む未来（ビジョン）</div>
+  <h1 class="lead" style="margin-bottom:10px">人は長寿に、何を望むか。</h1>
+  <p class="muted" style="max-width:46em;margin-top:0">財団が記録してきた声、公開された調査、長寿を描いた作品から、長く生きたい理由を四つにまとめました。長く生きたくないという望みも、同じ重さで並べます。声が集まれば、このまとめ方そのものを見直します。</p>
+  <p class="muted" style="font-size:14px">あなたの気持ちに近いものを押してください。選んだ内容は、この画面の中にだけ残ります。</p>
+  <p id="myPick" style="font-weight:700;color:var(--ai)"></p>
+  <h2 style="font-size:22px;margin:18px 0 12px">長く生きたい理由</h2>
+  <div class="grid" id="wishGrid"></div>
+  <h2 style="font-size:22px;margin:28px 0 12px">長く生きたい理由に入らない望み</h2>
+  <div class="grid" id="notGrid"></div>
+  <h2 style="font-size:22px;margin:28px 0 12px">恐れ</h2>
+  <div class="grid" id="fearGrid"></div>
+</div></div></section>
+
+<section class="view" id="v-themes" hidden><div class="band"><div class="in">
+  <div class="kick">六つのテーマ（シナリオ）</div>
+  <h1 class="lead" style="margin-bottom:10px">一つの暮らし、三つの世界。</h1>
+  <p class="muted" style="max-width:46em;margin-top:0">テーマごとに、人物と技術と最初の条件をそろえ、一つの仕組みだけを変えて描き分けます。成長は、いまの仕組みが広がる世界です。崩壊は、暮らしを支えていた仕組みや人の働きが失われる世界です。統制は、何かを守るために、誰かが制限を設ける世界です。どれも良い未来でも悪い未来でもありません。人のあり方そのものが変わる「変革」の世界は、まだ描かずに残してあります。描く会で皆さんの考えを聞いて描きます。</p>
+  <div class="chips" id="themeChips" style="margin:18px 0 22px"></div>
+  <div class="two">
+    <div style="display:grid;gap:14px;align-content:start">
+      <h2 id="thTitle" style="font-size:clamp(24px,3vw,32px)"></h2>
+      <p id="thQ" style="margin:0;font-size:18px;font-weight:500;color:var(--ai)"></p>
+      <div class="fix" id="thFix"></div>
+      <p class="note" id="thTech"></p>
+      <div class="you"><div class="kick" style="margin-bottom:6px">あなたへの問い</div><p class="ask" id="thAsk"></p></div>
+    </div>
+    <div class="detail">
+      <div class="tabs" id="worldTabs"></div>
+      <h3 id="wTitle"></h3>
+      <p class="scene" id="wScene"></p>
+      <dl id="wDl"></dl>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="view" id="v-branches" hidden><div class="band"><div class="in">
+  <div class="kick">分岐と兆し</div>
+  <h1 class="lead" style="margin-bottom:10px">どこで分かれ、いまどちらへ動いているか。</h1>
+  <p class="muted" style="max-width:46em;margin-top:0">未来が分かれる点を、支える人、供給、利用の条件、費用の四つの観点から整理しました。分岐はどれも仮説です。描く会や聞き取りで、皆さんに反論や修正をいただくための叩き台として置いています。下の指標は、それぞれの分岐がいまどちらへ動いているかを確かめるための定点観測の候補で、値は公的な統計の原典で確かめています。新しい値が出たら、ここの値を入れ替えます。</p>
+  <p class="note" id="updated"></p>
+  <h2 style="font-size:22px;margin:22px 0 12px">暮らしの領域の分岐</h2>
+  <div class="grid" id="brGrid"></div>
+  <h2 style="font-size:22px;margin:28px 0 12px">テーマをまたぐ分岐</h2>
+  <div class="grid" id="brGrid2"></div>
+  <h2 style="font-size:22px;margin:32px 0 6px">定点観測の指標</h2>
+  <div class="chips" id="indChips" style="margin:10px 0 12px"></div>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>分岐</th><th>指標</th><th>いまの値</th><th>時点</th><th>更新</th><th>出どころ</th></tr></thead><tbody id="indBody"></tbody></table></div>
+  <p class="note" style="margin-top:12px">指標は全国の平均だけでなく、男女別、地域別、世帯別の分布でも見ます。調査の方法が変わって以前と比べられない値は、その旨を書き添えて載せます。統計がないと分かったもの（在宅で痛みを和らげる医療がどこまで届いているか、透析の通い先を失った人の数など）は、財団が自ら数える最初の候補です。</p>
+</div></div></section>
+
+<section class="view" id="v-questions" hidden><div class="band"><div class="in">
+  <div class="kick">問い</div>
+  <h1 class="lead" style="margin-bottom:10px">答えより先に、問いを置く。</h1>
+  <p class="muted" style="max-width:46em;margin-top:0">描く会でも、聞き取りでも、同じ問いから始めます。「何歳まで生きたいか」とは聞きません。何があれば生き続けたいか、何が欠けたら終わりにしたいかを、続けて聞きます。</p>
+  <div id="askList" style="margin-top:26px;display:grid;gap:40px"></div>
+  <div class="btns" style="margin-top:32px"><a class="btn main" href="#join">試しに答えてみる</a><a class="btn" href="#themes">テーマの世界を見る</a></div>
+</div></div></section>
+
+<section class="view" id="v-tech" hidden><div class="band"><div class="in two">
+  <div>
+    <div class="kick">技術</div>
+    <h1 class="lead">技術は、問いの形を変える。</h1>
+    <p>一つの技術が社会全体を変える未来は想定せず、技術ごとに、いまどこまで確かめられているかと、効果が出た場合に置いた仮定を分けて示します。どの技術が広まるかで、続けるかどうかを決める人、使えなくなることの意味、次の人に渡せるものが変わります。</p>
+    <div class="fix" id="techShift"></div>
+    <p class="note">どこまで確かめられているかは、2026年12月時点で公表された情報によります。「実用」「試行」「構想」は、いまの到達点を示すもので、将来それが起きる確率ではありません。</p>
+  </div>
+  <div class="tech" id="techList"></div>
+</div></div></section>
+
+<section class="view" id="v-report" hidden><div class="band"><div class="in">
+  <div class="kick">報告書</div>
+  <h1 class="lead" style="margin-bottom:10px">叩き台から、毎年更新する報告書へ。</h1>
+  <p class="muted" style="max-width:46em;margin-top:0">いまの版は、手元のデータだけで最後まで描いた叩き台です。集めた声と統計の観測を加えて、2027年4月に途中の版を出し、その後も毎年更新します。</p>
+  <div class="books" id="books"></div>
+</div></div></section>
+
+<section class="view" id="v-join" hidden><div class="band"><div class="in two">
+  <div>
+    <div class="kick">参加する</div>
+    <h1 class="lead">描く人になってください。</h1>
+    <p>集めた声から分かったことは、すべてこのサイトに反映します。録音することと、調査や論文に使うことについては、最初に同意をお願いします。名前は出さず、年代と立場だけで引用します。</p>
+    <div class="steps">
+      <div><b>描く会</b><span>最初の回は2027年1月下旬です。過去を振り返ってから100年後を思い描き、いまに戻って考えます。</span></div>
+      <div><b>聞き取り</b><span>支えられる人と支える人、渡す人と受け取る人のように、対にしてお話を伺います。</span></div>
+      <div><b>分岐を検証する会</b><span>保険、製薬、自治体、人事の方や、研究に資金を出す立場の方にお願いします。分岐と世界を、ご自身の仕事の判断に照らして、弱いところを指摘していただきます。</span></div>
+      <div><b>ゼミ</b><span>読む、書く、話し合う場です。参加者の作品や考えへの反応を、財団の調査を補う材料に使います。</span></div>
+      <div><b>全国調査</b><span>2027年4月8日の会で始める予定です。協賛と、共同で実施していただける団体を募っています。</span></div>
+    </div>
+  </div>
+  <form id="voice" style="display:grid;gap:16px;align-content:start;background:var(--mist);padding:22px;border-radius:8px">
+    <h2 style="font-size:24px">試しに、二問だけ。</h2>
+    <div><label for="hope">元気なまま長く生きられるとしたら、何があれば生き続けたいですか。</label><textarea id="hope"></textarea></div>
+    <div><label for="fear">何が欠けたら、終わりにしたいですか。</label><textarea id="fear"></textarea></div>
+    <div class="btns"><button class="btn main" type="submit">この画面に残す</button><button class="btn" type="button" id="clear">消す</button></div>
+    <p class="muted" id="saved" style="margin:0;font-size:14px">このページは試作なので、答えはどこにも送られません。この画面の中にだけ残ります。</p>
+  </form>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="in">
+  <div><b>常世未来財団</b><br>Tokoyo Futures Foundation<br>長く生きることを、生きる価値のあるものに。<br>連絡先　info@tokoyo-futures.org</div>
+</div></footer>
+<script>
+{
+const UPDATED='2026年12月14日';
+const TH=[
+ {id:'A',t:'支えられる自分と、支える人',short:'支える',q:'長い人生の中で、誰に頼り、誰に頼られて生きるか。',
+  fix:'母（98歳）と長女（74歳）。二人とも老化を遅らせる薬の投与を受け、母の家には入浴と移動を補う機器が保険で入っている。それでも人の手によるケアが必要だ。',
+  vary:'母のケアを手配する責任を、誰が持つか。',
+  tech:'機器が入れば力仕事は減るが、点検と手続きという新しい仕事が増える。人の手配を機械に任せても、探せる相手は登録された介護の働き手に限られる。',
+  w:{grow:{t:'長女が母に頼られる時間が延びる',s:'長女は週に五日、母の家に通う。母の髪を洗うのは長女の楽しみでもある。旅行の誘いが来たが、母の世話の代わりは家族でないと引き受けられないと言われ、旅行を断った。',hope:'母は人との時間を持てる。「役に立ちたい」という長女の望みもかなう。',fear:'長女が介護から離れたいと言えば、周りを不幸にする。母は迷惑をかけていると感じる。',k:'誰が決めているか',v:'家族の中の慣行で決まっている。'},
+     fall:{t:'長女の代わりを手配する人がいなくなる',s:'長女が肺炎で10日入院した。長女の代わりに母を世話する人を探す相談の窓口は、閉じていた。母の家には誰も来ず、入浴の機器は点検の期限が切れて止まっていた。母は「迷惑をかけたくなかったから」と、誰にも電話しなかった。',hope:'「役に立ちたい」という長女の望みは、一人で背負う重荷に変わる。',fear:'母は迷惑をかけると感じ、一人で取り残される。',k:'失われた支え',v:'ケアを手配し、代わりの人を探す相談の窓口と担当者。'},
+     ctrl:{t:'支え合いに加わることが、支えを受ける条件になる',s:'支えた時間が記録され、自分が支えられる時間になる。母は近所の子の音読を聞き、長女は初めて一人で旅行に出た。翌年、母が腰を痛めて音読を聞きに通えなくなると、記録が増えず、入浴の手伝いは月に二回に減った。',hope:'母の「役に立ちたい」という望みと人との時間がかない、長女も休める。',fear:'役に立たないと思われる。',k:'何を守るために、誰が、何を制約するか',v:'介護する人が休めるように、また支え合いが続くように、地域の仕組みで、受けられる支えの量を、その人が支えた時間の記録に結びつける。支える側に回れなくなった人ほど、支えを受けにくくなる。'}}},
+ {id:'B',t:'大切な人と、違う時間を生きる',short:'関係',q:'長く生きる人とそうでない人が同じ暮らしの中にいるとき、大切な人と過ごす時間と別れの順番は、どう変わるか。',
+  fix:'2050年に82歳になる夫で、12年前から老化を遅らせる薬の投与を受け、坂を早足で上がり、週に三日働いている。薬を使わなかった妻を2年前に亡くした。30年住んだ借家は、契約の更新の時期を迎える。',
+  vary:'住まいと身元の保証を、誰が引き受けるか。',
+  tech:'薬ではなく見守りや補助の機器で暮らしを支えても、施設も保証人を求める。保証人を誰に頼むかという問題は、家から施設へ場所を移すだけで消えない。',
+  w:{grow:{t:'保証人は、親族に頼り続ける',s:'前の保証人だった妻の弟は去年亡くなった。妻の甥が判を押してくれたが、帰り際に「あと何年くらいお元気でしょうね」と言った。夫は、自分が長く元気でいることが、甥の負担の年数になっていると気づいた。',hope:'生き続けたいという望みは、身体についてはかなう。',fear:'一人だけ残される。自分が長く生きることが、人の負担になる。',k:'誰が決めているか',v:'保証を引き受ける親族が決めている。保証は、本人と親族の両方の寿命に縛られる。'},
+     fall:{t:'保証人がいなくなり、家に住み続けられない',s:'頼める親族はいない。民間の保証会社は80歳を超える人を引き受けない。夫は坂を早足で上がれるほど元気だが、窓口では「年齢で決まっています」と言われた。施設には、元気なので入れない。夫は妻と30年住んだ家を出ることになった。',hope:'生き続けたいという望みは身体についてはかなうが、住まいと思い出のある場所を失う。',fear:'一人だけ残され、変わっていく世界に取り残される。',k:'失われた支え',v:'身元を保証し、次の住まいへの契約をつなぐ人や機関。'},
+     ctrl:{t:'自分で選んだ相手との関係を、登録で支える',s:'夫は長年の友人と一つの家を分け合って住み、互いの保証人になる登録をした。関係を書く欄に、友人は「同居人」と書いた。4年後、友人は更新の面談で、自分が誰の保証人かを答えられなかった。登録は更新されず、夫はまた保証人を探すことになった。',hope:'生きる長さが違っても、大切な人との時間を続けられる。',fear:'保証人を探し直すことが繰り返される。',k:'何を守るために、誰が、何を制約するか',v:'家族のいない人の住まいと保証を守るために、登録の窓口が、認める関係を、審査と更新の面談で本人たちの意思を確かめられるものに限る。'}}},
+ {id:'C',t:'長い時間の使い方と居場所',short:'時間',q:'健康な時間が延びたとき、その時間で何を続け、何を新しく始め、どこに居場所を持つか。',
+  fix:'58歳の経理担当者で、20年の経験と技能がある。10年前から老化を遅らせる薬の投与を受けて働く力が保たれており、老化の測定値が雇用と給付の判断に使われている。',
+  vary:'働いていない期間の暮らしの保障を、何を条件に支給するか。',
+  tech:'若い状態へ戻す処置を一度受けたなら、その効果が続く期間が、仕事や生き方を選び直せる期限になる。',
+  w:{grow:{t:'同じ仕事は深められるが、別の仕事へ移れない',s:'会社は測定値を見て、あと20年この仕事を任せられると判断した。経理担当者はずっと看護の勉強をしたかったが、2年の学費と暮らしの見通しが立たず、願書を引き出しにしまった。',hope:'同じ技を深めたい人には、よい世界になる。',fear:'別の仕事へ移りたい人は、変わっていく世界に取り残される。',k:'誰が決めているか',v:'雇う会社と、仕事を移る間の暮らしを保障しない仕組みが決めている。'},
+     fall:{t:'健康だから、休めない',s:'経理担当者は気持ちが沈んで眠れなくなり、休職を申し出た。届いた通知には「就労可能」とだけあった。測定値の上では、身体は若い。事情を聞く担当は、もういなかった。',hope:'働き続けたい人の望みは一部かなう。休みたい人の望みはかなわない。',fear:'休むことが許されない。',k:'失われた支え',v:'休む間の暮らしを支える給付と、困りごとを聞き取る窓口。'},
+     ctrl:{t:'時間は配られるが、使い道を問われる',s:'学び直しと休みの時間が、人生で合わせて5年まで誰にでも配られる。経理担当者は2年を使って看護学校に入った。病院で3年働いたあと、何もしない1年がほしくなったが、理由の欄に書くことが思いつかず、申請は差し戻された。',hope:'人生の途中で、仕事や学びを選び直せる。',fear:'使い道を説明できない時間は持てない。',k:'何を守るために、誰が、何を制約するか',v:'年齢にかかわらず仕事を移り、学び、休む時間を守るために、給付の窓口が、配る時間を合わせて5年までとし、使い道を審査する。'}}},
+ {id:'D',t:'渡すこと、残すこと',short:'渡す',q:'人が長く生きる社会で、役職、財産、教えや記録は、いつ、誰に渡るか。',
+  fix:'工房の創設者（88歳）、50年分の図案帳、後を継ぎたい弟子（52歳）。創設者は15年前から老化を遅らせる薬の投与を受け、自分の考え方を語った記録から、本人のように受け答えするAI（分身）を作って工房に置いている。',
+  vary:'渡す時期と相手を決める権限が、誰にあるか。',
+  tech:'薬がなく分身だけがあるなら、創設者が亡くなった時点で役職は渡るが、教えは渡りきらない。分身を止める権限は、契約の料金を払う遺族にある。',
+  w:{grow:{t:'本人も教えも、長く残る',s:'創設者には、まだ形にしたい図案が三つある。弟子が出した新しい柄は、創設者に「まだ早い」と言われた。弟子は夜中に工房の分身に相談する。分身の答えは役に立つが、いつも本人より少し慎重だ。',hope:'創設者は、やりたいことを続けられ、教えを後の世代へ渡せる。',fear:'弟子は待たされる。創設者は、地位にしがみついていると思われる。',k:'誰が決めているか',v:'持ち主である創設者が決めている。'},
+     fall:{t:'話し合う場が失われ、交代を求める声が創設者への攻撃になる',s:'跡継ぎの問題を取り次ぐ組合が解散した。「いつまで居座るのか」という声が、創設者のいない席で繰り返された。責められるほど、創設者は渡すまいと意地になった。分身を止める権限が誰にあるのか、誰も知らなかった。',hope:'渡したい望みも、受け取りたい望みも、どちらもかなわない。',fear:'創設者は憎まれる。',k:'失われた支え',v:'交代の話を取り次ぎ、異議を聞く場。'},
+     ctrl:{t:'生きているうちに渡し、受け取った人が作風を変える',s:'この世界では、役職、財産、図案帳の編集権、分身を止める権限を、生きているうちに別々に移せる。創設者は役職と編集権を弟子に渡した。弟子は代表作の柄を色だけ変えて出した。30年、図案の色を合わせてきた職人は、継承者として登録されていなかった。',hope:'生きているうちに渡せば、工房の営みが続く。',fear:'自分の教えが変えられていく。',k:'何を守るために、誰が、何を制約するか',v:'工房の営みが続くことと受け手の自由を守るために、税と登録の制度で、渡す時期を持ち主一人で決める力を制約する。登録の資格からは、弟子として登録されていない職人が外れる。'}}},
+ {id:'E',t:'長さと終わりを、誰が決めるか',short:'終わり',q:'薬を続けるか、やめるか、決めずにおくかを、誰が決めるか。',
+  fix:'79歳の元教員で、10年前から老化を遅らせる薬の投与を受けている。薬をやめると老化を遅らせる働きは止まるが、すぐに命が終わるわけではない。',
+  vary:'薬を続けるかやめるかを、どんな手続きなら本人が決めたと言えるか。',
+  tech:'薬ではなく、心臓をすべて置き換える人工心臓で生きているなら、止めればその日のうちに命が終わる。やめることは、やり直しのきかない一度きりの決定になる。',
+  w:{grow:{t:'命を延ばせることが、延ばしてほしいという周りの期待になる',s:'元教員は、来月で薬をやめると決めた。主治医は理由を三度聞き、娘は泣き、元同僚には「もったいない」と言われた。誰も止めてはいない。四度目の説明をしたところで、やめる日を一度延ばした。',hope:'続けたい人の望みはかなう。命を延ばさないという望みは、口にしにくくなる。',fear:'やめることが、家族を悲しませる。',k:'誰が決めているか',v:'形の上では本人が決めるが、実際には周りの期待が決めている。'},
+     fall:{t:'相談の窓口や痛みを和らげる医療に、本人をつなぐ人がいなくなる',s:'元教員は薬をやめると決めたが、やめたあとの身体の変化を誰に相談すればいいのか分からない。在宅で痛みを和らげる医師は、隣の市にも空きがない。決めたことを先送りにしたまま、薬を続けている。',hope:'やめたい望みも続けたい望みも、本人が選んだ形ではかなわない。',fear:'周りに迷惑をかけ、望む終わり方ができない。',k:'失われた支え',v:'続けるかやめるかを一緒に考える相談の相手と、痛みを和らげる在宅の医療。'},
+     ctrl:{t:'支えを受けながら薬をやめられるが、迷うことは認められにくい',s:'薬を続けるか、やめるか、決めずにおくか、どれを選んでも同じ支えを受けられる手続きがある。やめるという決定は、担当者が三回の面談で確かめる。二回目の前の晩、孫から卒業式の写真が届き、元教員は「孫の結婚までは、とも思う」と言った。手続きは最初に戻った。',hope:'命を延ばさないことを、本人の理由で選べる。',fear:'迷っていることが、まだ決めていないこととして扱われる。',k:'何を守るために、誰が、何を制約するか',v:'どの選択にも同じ支えが届くように、また本人の意思を守るために、手続きの担当者が、やめるという決定を三回の面談で確かめる。'}}},
+ {id:'F',t:'届くこと、使い続けられること',short:'届く',q:'命と暮らしを支える薬や機器は誰に届き、届いたあとも使い続けられるか。供給が止まるとき、その後を誰が引き受けるか。',
+  fix:'ある町に住む68歳の元看護師で、10年前から月に一度、老化を遅らせる薬の投与を受けている。片方の膝は人工関節だ。2050年、薬の製造元が採算が合わず撤退する。',
+  vary:'製造元が撤退したとき、薬を届け続ける責任を誰が負うか。',
+  tech:'腎臓の移植で生きているなら、移植した臓器は身体に残る。止まるのは、次に移植する臓器の供給と、移植のあと受け続ける薬だ。分かれ目は「最初に受けられるか」と「受け続けられるか」の二つになる。',
+  w:{grow:{t:'薬を受け続けられるかは、契約で決まる',s:'元看護師は、薬のおかげで孫の送り迎えを続けている。撤退の通知には「同等の製品への切り替えを案内する」とあった。案内された別の会社の契約は、自己負担が倍で、提出する生活記録の項目もさらに多かった。元看護師は署名した。',hope:'人との時間は続く。',fear:'薬を受け続ける条件を、自分で決められない。',k:'誰が決めているか',v:'会社と保険者が決めている。'},
+     fall:{t:'撤退のあとを引き受ける人がいない',s:'「本サービスの提供を終了します」と通知が届いた。代わりの薬はあるが、記録の形式が違い、切り替えに半年かかる。その半年間、老化を遅らせる働きは止まる。決めた人の名前はどこにもない。',hope:'人との時間が、半年分の衰えと引き換えになる。',fear:'薬が止まるかどうかを、自分では決められない。',k:'失われた支え',v:'撤退のときに切り替えを手配し、製法と在庫を引き継ぐ会社や機関。'},
+     ctrl:{t:'薬と機器の供給を共同で守るが、守る範囲は絞られる',s:'撤退の翌月、同じ薬が別の会社から届いた。同じ年、共同の資金で供給を守る品目の一覧が見直され、人工の膝関節の保守が外れた。部品の工場は国の外にあり、納期は1年先だった。',hope:'薬が止まらないことが、暮らしの支えになる。',fear:'一覧から外れた薬や機器では、取り残される。',k:'何を守るために、誰が、何を制約するか',v:'供給を止めないために、国と保険者が、会社が撤退する自由を制約し、守る範囲を一覧の品目に限る。一人の身体の中でも、守られる薬や機器と、守られないものが分かれる。'}}}];
+const WK=[['grow','成長'],['fall','崩壊'],['ctrl','統制'],['trans','変革']];
+const WISH=[
+ {id:'w1',t:'人との時間',d:'大切な人と、長く一緒にいたい。'},
+ {id:'w2',t:'尽きない好奇心',d:'挑戦したい、上達したい、知りたい。やってみたいことが尽きない。'},
+ {id:'w3',t:'遠くへ届けたいもの',d:'作品、教え、営みを、後の世代へ渡したい。'},
+ {id:'w4',t:'生そのものの肯定',d:'生きていること自体が、よいことだと思う。'}];
+const NOT=[
+ {id:'n1',t:'寿命を延ばさない',d:'寿命を延ばす技術があっても、使わない。普通に年を取りたい。'},
+ {id:'n2',t:'ほどほどの長さ',d:'長すぎず、短すぎない長さを生きたい。'},
+ {id:'n3',t:'決めずにおく',d:'いまは決めない。迷っていること自体を大事にしたい。'},
+ {id:'n4',t:'早く終わりにしたい',d:'支えがあっても、早く終わりにしたい。'},
+ {id:'n5',t:'技術を使わない',d:'考えがあって使わない。病院に通えないので、使えない人もいる。'}];
+const FEAR=['家族や周りの人に迷惑をかける','大切な人に先立たれる','一人だけ残される','地位にしがみついていると思われ、憎まれる','することがなくなる','変わる世界に取り残される','死にたくても死ねない','役に立たないと思われる','望む終わり方ができない'];
+const BR=[
+ {id:'A',t:'ケア：支えが必要なとき、誰が担い、誰が手配するか',h:'介護の働き手が減り、家族で介護する人も高齢になっているので、代わりの人を手配する役目が家族に偏り、手配できない場面が増えている。',alt:'介護する人の高齢化は、配偶者どうしの介護が増えたためで、手配が足りないことを意味しないかもしれない。'},
+ {id:'B1',t:'保証：住まいと身元を、誰が引き受けるか',h:'親族に頼れない人が増え、民間の事業者が引き受けを広げているが、年齢や費用で対象から外れる人がいる。',alt:'事業者が増えたのは、保証人が必要な場面（入院、入居）の規則が厳しくなったためかもしれない。'},
+ {id:'B2',t:'関係：生きたい長さが違う人どうしが、支え合いと関係を保てるか',h:'寿命を延ばす技術が一部の人に届くと、夫婦や友人の間で身体の時間がずれ、保証や介護の組み方が変わる。',alt:'ずれは技術がなくても、病気や年の差で起きている。技術は差を広げるだけかもしれない。'},
+ {id:'C',t:'時間：延びた健康な時間を、何に使えるか',h:'働く年数は延びているが、仕事を移ったり休んだりするための支えは、人生の前半に偏ったまま。',alt:'高齢の就業の増加は、望んで働く人の増加とも、働かざるをえない人の増加とも読める。'},
+ {id:'D',t:'交代：役職、財産、教えや記録は、いつ、誰に渡るか',h:'役職や財産を渡すきっかけが、いまも本人の死であることが多いので、持ち主が長く健康でいるほど交代が遅れる。',alt:'社長の年齢が上がるのは、後継者がいない会社が増えたためかもしれない。'},
+ {id:'E',t:'終わり：続けるかやめるかを、誰がどう決めるか',h:'寿命を延ばす技術が届くほど、使うのをやめる人が説明を求められやすくなる。',alt:'いまでも延命の中止は説明を求められる。技術の有無と関係なく、家族の期待の問題かもしれない。'},
+ {id:'F1',t:'届き方：長く生きるための技術が、最初に誰に届くか',h:'通って受け続ける必要がある技術は、通える人、払える人から先に届く。',alt:'地域の寿命差は、技術の届き方より、暮らしと所得の差で生まれている。'},
+ {id:'F2',t:'継続：薬や機器が届いたあと、使い続けられるか',h:'薬では、製造元の撤退を国が把握する仕組みができ始めた。機器、移植、デジタルの技術では、使い続けられるかはまだ契約しだいだ。',alt:'撤退の届出は国が状況をつかむための仕組みで、続ける責任を誰が負うかまでは決めていないかもしれない。'}];
+const BR2=[
+ {id:'W',t:'望みか義務か',d:'長く健康に生きることが、選べるものか、求められるものか。予防や測定を受けないことに不利益が付くか。'},
+ {id:'X',t:'技術を使えると認める条件',d:'どんな効果と安全を、誰が確かめれば使ってよいか。評価の基準、承認と撤回、規制の外で先に始まる利用が論点になる。'},
+ {id:'Y',t:'費用と世代の配分',d:'延びた年数の費用を、誰が払い、誰が受け取るか。'},
+ {id:'Z',t:'支える人と地域',d:'支える人と、薬や機器の供給が、地域に残るか。海外の人材に頼るか。'},
+ {id:'年齢',t:'年齢の区切り',d:'生まれてからの年数で区切るか、身体の状態で区切るか。いまの年齢の区切りは、それを決めた年の寿命を前提にしたままだ。'}];
+const IND=[
+ ['A','介護職員数','212万6,227人','令和6年10月1日','毎年','厚生労働省','前年から487人増えた。前年は制度が始まって以来初めての減少だった'],
+ ['A','同居で介護する人とされる人が、どちらも75歳以上の割合','37.1%','2025年','3年ごと','国民生活基礎調査',''],
+ ['A','介護・看護のため過去1年に離職した人','10.6万人','2022年','5年ごと','就業構造基本調査','女8.0万、男2.6万'],
+ ['B1','一人で暮らす65歳以上','815万人（22.6%）','2025年','5年ごと','国勢調査','2020年は720万人（20.0%）'],
+ ['C','65歳以上の就業率','65〜69歳54.5%、70〜74歳36.2%、75歳以上12.6%','2025年','毎月','労働力調査',''],
+ ['C','70歳までの就業確保措置を実施した会社の割合','34.8%','2025年6月1日','毎年','高年齢者雇用状況等報告','前年は31.9%、定年を廃止した会社は3.9%'],
+ ['C','一般教育訓練給付の受給者のうち、45歳以上の割合','44.0%','令和7年度','毎年度','雇用保険事業年報','65歳以上は2.3%'],
+ ['D','社長の平均年齢と交代率','60.8歳、3.84%','2025年','毎年','帝国データバンク','平均年齢は35年連続で過去最高'],
+ ['D','被相続人のうち、80歳以上の割合','71.6%','2019年','不定期','財務省主税局の資料','1989年は38.9%'],
+ ['E','人生の最終段階の医療とケアについて、話し合ったことがない人','68.6%','令和4年度','約5年ごと','厚生労働省の意識調査','前回とは設問と方法が違い、比べられない'],
+ ['F1','市区町村ごとの男性の平均寿命の差','10.8年','令和2年','5年ごと','市区町村別生命表','最長と最短の差'],
+ ['F2','医療用医薬品のうち限定出荷と供給停止','12%（1,941品目）','2026年10月分','毎月','医療用医薬品供給状況報告','2024年1月は26%だった。途中で集計の元になる資料が替わった'],
+ ['X','老化そのものを対象にした承認薬','0','2026年12月','承認があり次第','',''],
+ ['Y','介護給付費','11兆1,826億円','令和6年度','毎年度','介護保険事業状況報告','前年度から3.3%増'],
+ ['Y','世帯主の年齢別の純資産','60歳代4,630万円、30歳代1,117万円','2024年','5年ごと','全国家計構造調査','2019年からの伸びは30歳代28.4%、80歳以上−0.4%'],
+ ['Z','医療、福祉で働く外国人','14万6,105人','2025年10月末','毎年','外国人雇用状況','前年から25.6%増'],
+ ['Z','特定技能の介護分野','7万9,884人','2026年6月末','半年ごと','出入国在留管理庁',''],
+ ['Z','在留資格「介護」','1万3,949人','2025年6月末','半年ごと','出入国在留管理庁','2020年末の8倍'],
+ ['年齢','65歳の平均余命','男19.68年、女24.52年','2025年','毎年','簡易生命表','1960年は男11.62年、女14.10年'],
+ ['年齢','年金の繰下げの利用率','厚生年金1.9%、基礎年金2.6%','令和6年度末','毎年度','厚生年金保険・国民年金事業の概況','基礎年金の繰上げは10.1%']];
+const TECH=[
+ ['いまの身体と暮らしを支える','予防、住まい、公衆衛生、医療とケアにつなぐ仕組みが含まれる。運動や栄養などの効果は小さいが、確かめられている。','承認、実用'],
+ ['老化を遅らせる薬','老化そのものを対象にした承認薬はない。企業は、目、皮膚、心臓など個別の病気の治療から開発を始めている。ここでは効果が出た場合を、使っている間は衰えがゆっくりになり、やめるとその働きが止まる、と仮定した。','研究、試行'],
+ ['老化を測る技術','研究の目的で使われているが、規制の上で効果を評価する基準はまだない。ここでは実用になった場合、測定値が雇用、保険、給付の判断に使われると仮定した。','研究'],
+ ['若い状態へ戻す技術','細胞を部分的に若い状態へ戻す技術（部分的リプログラミング）で、目への投与の初期の結果が出たところだ。ここでは、効果の出る範囲、効果が続く期間、受け直しが必要かを別々に仮定した。','試行'],
+ ['補い置き換える技術','再生医療、移植、人工臓器、補助の機器が含まれる。iPS細胞を使った製品が条件と期限つきで保険で使われ始め、身体に着けて歩行を助ける機器は保険の対象になっている。臨床試験では、移植したブタの腎臓が機能した。','実用、試行'],
+ ['身体の外で続ける技術','故人を再現するAIはすでに実用化され、中国、EU、ニューヨーク州では規制が始まった。日本には、故人を再現するAIを規制する法律がない。それを本人が生き続けているとみなせるかは、まだ構想の段階にある。','実用、構想'],
+ ['保存して待つ技術と、回復','死後に体や頭部を保存している人は、世界で約1,000人いる。保存した人を生き返らせることは、まだ構想にとどまる。最も大きな仮定を置いた場面として、一つだけ描いた。','構想'],
+ ['意識の移行','昆虫の脳の神経のつながりの全体図が描かれたところ。実現を前提にした世界は描かず、考えておくべき可能性として一場面だけ描いた。移した意識が本人と同じか、意識があるか、権利を持つかは、それぞれ別の問いになる。','構想']];
+const SHIFT=[['続けるかどうかを決める人','薬なら、製造元と保険者と主治医が決める。機器なら、保守する会社と、手続きをする家族が決める。分身なら、事業者と、契約の料金を払う人が決める。'],['使えなくなることの意味','薬は、やめても老化を遅らせる働きが少しずつ失われるだけで、すぐに命が終わるわけではない。人工心臓を止めれば、その日のうちに命が終わる。死後の保存では、保存の費用を払うのをやめることが、死後の終わりを決めることになる。'],['次の人に渡せるもの','持ち主が長く健康なら、いつ渡すかを、亡くなるのを待たずに決めることになる。分身があれば、本人に似た受け答えをする分身を止める権限も、渡すものに加わる。']];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let st={th:'A',w:'fall',ind:'all'};
+
+
+const ADDS=[
+ ['寿命を延ばさない望みも、同じ重さで扱う','長く生きたいという声と、寿命を延ばさない、決めずにおく、早く終わりにしたいという声を、一つにまとめずに並べます。'],
+ ['何かを守る代わりに制約を受ける「統制」の世界','何かを守るために誰かが制限を設ける世界を、悪い世界と決めつけず、費用がかかり、新たに外される人が出る選択として描きます。'],
+ ['技術ごとに、問いの形が変わる','薬、機器、移植、本人に似せたAI（分身）のどれを使うかで、続けるかどうかを決める人、使えなくなることの意味、次の人に渡せるものが変わります。一つの技術が社会全体を変えるとは考えません。'],
+ ['薬や機器が届いたあと、使い続けられるか','製造元の撤退や保守の打ち切りで、受け続けてきた薬や機器の保守が止まるとき、その後を誰が引き受けるかを問います。'],
+ ['亡くなるのを待たずに、役職や財産を渡す','役職や財産を持つ人が長く健康でいるとき、役職、財産、教え、そして分身を止める権限を、いつ、誰に渡すかを問います。'],
+ ['未来の分かれ目を、統計の指標で追う','未来が分かれる点を仮説として立て、いまどちらへ動いているかを公的な統計で確かめ、その値を毎年更新します。']];
+const ASKS=[
+ ['いつも最初に聞く問い',[['長く生きられるとしたら、どう生きたいか。',''],['何が怖いか。',''],['何があれば生き続けたいか。何が欠けたら、終わりにしたいか。','']]],
+ ['分岐を見る前に',[['この10年で、長生きをめぐって、あなたや周りの人の暮らしが大きく分かれたことはあったか。それはいつで、何がきっかけだったか。',''],['続けたいことを続けられた、またはあきらめた経験はあるか。何が違えば、選択が変わったか。','']]],
+ ['テーマごとに',[]],
+ ['分岐を見たあとに',[['あなたの経験のうち、どの分岐にも当てはまらないものはあるか。',''],['仮説と逆の結果になった例はあるか。',''],['この分岐を捨てるとしたら、理由は何か。',''],['ここに出てこない人は誰か。','']]],
+ ['兆しを集める',[['あなたの周りで、この分岐がどちらかへ動いたと感じた出来事はあるか。','']]]];
+const TASK={A:'いま誰に頼っていて、その人が倒れたら誰が代わるか。',B:'大切な人と、生きたい長さが違ったらどうするか。家の契約や入院のとき、保証人を誰に頼むか。',C:'健康な時間が10年延びたら、何を続け、何を新しく始め、何もしない時間をどれだけ持ちたいか。',D:'あなたが持っているものを、いつ、誰に、どう渡したいか。',E:'どんな条件なら薬を続け、どんな条件ならやめたいか。',F:'使い続けている薬や機器が来月止まると知らされたら、誰に何を求めるか。'};
+ASKS[2][1]=TH.map(t=>[TASK[t.id],t.t]);
+$('adds').innerHTML=ADDS.map(a=>`<div><b>${esc(a[0])}</b><p>${esc(a[1])}</p></div>`).join('');
+$('askList').innerHTML=ASKS.map(([h,qs])=>`<div><h2 style="font-size:22px;margin-bottom:6px">${esc(h)}</h2><div class="asks">${qs.map(q=>q[1]?`<div><span>${esc(q[1])}</span><p class="ask">${esc(q[0])}</p></div>`:`<div style="grid-template-columns:minmax(0,1fr)"><p class="ask">${esc(q[0])}</p></div>`).join('')}</div></div>`).join('');
+
+/* chart：六つの島 */
+const chart=$('chart');
+function drawChart(){
+  const W=chart.clientWidth,H=chart.clientHeight,hz=H*.18,sm=W<560;
+  let s=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F8F6F2"/></linearGradient><linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4ECEF"/><stop offset="1" stop-color="#D3E0E6"/></linearGradient></defs>`;
+  s+=`<rect width="${W}" height="${hz}" fill="url(#sk)"/><rect y="${hz}" width="${W}" height="${H-hz}" fill="url(#se)"/>`;
+  s+=`<circle cx="${W*.82}" cy="${hz*.55}" r="${Math.min(22,hz*.3)}" fill="#F8B500" opacity=".85"/>`;
+  for(let i=1;i<9;i++){const y=hz+(H-hz)*(i/9)**1.4;s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#A9C4D2" stroke-width="${.5+i*.08}" stroke-dasharray="${2+i*3} ${6+i*4}" opacity=".7"/>`}
+  const bx=W/2,by=H-(H-hz)*.12;
+  const P=sm?[[.2,.14],[.5,.06],[.8,.14],[.2,.46],[.5,.40],[.8,.46]]:[[.12,.32],[.3,.08],[.5,.2],[.7,.08],[.88,.32],[.5,.52]];
+  TH.forEach((t,i)=>{const x=W*P[i][0],y=hz+(H-hz)*P[i][1]+20,r=Math.max(22,Math.min(44,W*.04)),sel=t.id===st.th;
+    s+=`<line x1="${bx}" y1="${by-10}" x2="${x}" y2="${y+r*.3}" stroke="#B8901A" stroke-width="1.2" stroke-dasharray="2 6" opacity="${sel?.8:.3}"/>`;
+    s+=`<g class="island" tabindex="0" role="button" aria-label="「${t.t}」を表示する" data-t="${t.id}">`;
+    s+=`<ellipse class="ring" cx="${x}" cy="${y+r*.28}" rx="${r*1.5}" ry="${r*.42}" fill="none" stroke="${sel?'#D9A21B':'#8FB0C2'}" stroke-width="${sel?2.5:1}"/>`;
+    s+=`<path d="M${x-r*1.3},${y+r*.28} Q${x-r*.7},${y-r*.55} ${x-r*.1},${y-r*.75} Q${x+r*.5},${y-r*.95} ${x+r*1.3},${y+r*.28}Z" fill="${i%2?'#7FA68F':'#8CAF97'}"/>`;
+    s+=`<path d="M${x-r*.1},${y-r*.75} Q${x+r*.5},${y-r*.95} ${x+r*1.3},${y+r*.28} L${x+r*.4},${y+r*.28}Z" fill="#6A947C"/>`;
+    s+=`<path d="M${x-r*1.3},${y+r*.28} Q${x},${y+r*.1} ${x+r*1.3},${y+r*.28}Z" fill="#F1E8CF" opacity=".9"/>`;
+    const full=W>=1000,lab=full?t.t:t.short,fs=full?15:(sm?13:15),lw=lab.length*fs+(full?18:16),lh=fs+12;
+    const lx=Math.min(Math.max(x,lw/2+6),W-lw/2-6),ly=y+r*.28+8;
+    s+=`<rect x="${lx-lw/2}" y="${ly}" width="${lw}" height="${lh}" rx="${lh/2}" fill="#FFFFFF" opacity=".95" stroke="#E2DED6"/>`;
+    s+=`<text x="${lx}" y="${ly+lh/2+fs*.36}" fill="#1B2A33" font-size="${fs}" font-weight="700" text-anchor="middle">${esc(lab)}</text></g>`});
+  s+=`<g class="bob" style="animation:bob 3.2s ease-in-out infinite"><path d="M${bx-22},${by} L${bx+22},${by} L${bx+14},${by+9} L${bx-14},${by+9}Z" fill="#ffffff" stroke="#8FA9B8"/><line x1="${bx}" y1="${by}" x2="${bx}" y2="${by-30}" stroke="#5B6770" stroke-width="1.5"/><path d="M${bx+1},${by-28} L${bx+17},${by-6} L${bx+1},${by-6}Z" fill="#F8B500"/></g>`;
+  s+=`<text x="${bx}" y="${by+26}" fill="#5B6770" font-size="13" text-anchor="middle">いま（2026年）から2050年頃へ</text>`;
+  chart.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  chart.querySelectorAll('.island').forEach(g=>{const go=()=>{st.th=g.dataset.t;location.hash='#themes'};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+}
+new ResizeObserver(drawChart).observe(chart);
+
+/* top scenes */
+$('topScenes').innerHTML=[['A','fall'],['B','fall'],['E','ctrl']].map(([a,w])=>{const t=TH.find(x=>x.id===a),x=t.w[w];
+  return `<article class="card"><div class="tag">${esc(t.t)}・${w==='fall'?'崩壊':'統制'}</div><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p><p class="q"><button class="link" data-a="${a}" data-w="${w}">このテーマの三つの世界を見る</button></p></article>`}).join('');
+$('topScenes').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{st.th=b.dataset.a;st.w=b.dataset.w;location.hash='#themes'});
+
+/* vision */
+function drawVision(){
+  let pick=null;try{pick=localStorage.getItem('tk2-pick')}catch(e){}
+  const c=v=>`<button class="cell" data-v="${v.id}" aria-pressed="${pick===v.id}"><b>${esc(v.t)}</b><span>${esc(v.d)}</span></button>`;
+  $('wishGrid').innerHTML=WISH.map(c).join('');$('notGrid').innerHTML=NOT.map(c).join('');
+  $('fearGrid').innerHTML=FEAR.map(f=>`<div class="card"><p>${esc(f)}</p></div>`).join('');
+  const p=[...WISH,...NOT].find(v=>v.id===pick);$('myPick').textContent=p?`いまのあなた：${p.t}`:'';
+  document.querySelectorAll('#wishGrid .cell,#notGrid .cell').forEach(b=>b.onclick=()=>{try{localStorage.setItem('tk2-pick',b.dataset.v)}catch(e){};drawVision()});
+}
+
+/* themes */
+function drawThemes(){
+  $('themeChips').innerHTML=TH.map(t=>`<button data-t="${t.id}" aria-pressed="${st.th===t.id}">${t.id}　${esc(t.t)}</button>`).join('');
+  $('themeChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.th=b.dataset.t;drawThemes()});
+  const t=TH.find(x=>x.id===st.th);
+  $('thTitle').textContent=t.t;$('thQ').textContent=t.q;
+  $('thFix').innerHTML=`<div><b>どの世界でも同じ条件</b>${esc(t.fix)}</div><div><b>世界ごとに変える条件</b>${esc(t.vary)}</div>`;
+  $('thTech').innerHTML=`<b>ほかの技術なら</b>${esc(t.tech)}`;
+  $('thAsk').textContent=TASK[t.id];
+  $('worldTabs').innerHTML=WK.map(([k,l])=>`<button data-w="${k}" aria-pressed="${st.w===k}" class="${k==='trans'?'empty':''}">${l}</button>`).join('');
+  $('worldTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.w=b.dataset.w;drawThemes()});
+  if(st.w==='trans'){
+    $('wTitle').textContent='変革の世界は、まだ空いています';
+    $('wScene').textContent='科学技術と精神性の変化によって、人のあり方そのものが変わる世界です。意識を機械へ移すこと、老化そのものを止める技術が広く行き渡った社会、寿命の考え方が変わった社会などが候補です。この世界は、描く会で皆さんの声をもとに描きます。';
+    $('wDl').innerHTML=`<div><dt>参加する</dt><dd><a href="#join">未来を描く会に参加する</a></dd></div>`;return}
+  const w=t.w[st.w];
+  $('wTitle').textContent=w.t;$('wScene').textContent='2050年の一場面：'+w.s;
+  $('wDl').innerHTML=`<div><dt>かなう望み</dt><dd>${esc(w.hope)}</dd></div><div><dt>現実になる恐れ</dt><dd>${esc(w.fear)}</dd></div><div><dt>${esc(w.k)}</dt><dd>${esc(w.v)}</dd></div>`;
+}
+
+/* branches */
+function drawBranches(){
+  $('updated').textContent=`指標の最終更新：${UPDATED}`;
+  $('brGrid').innerHTML=BR.map(b=>`<article class="br"><div class="tag" style="color:var(--yamt);font-weight:700;font-size:13px">${b.id}</div><h3>${esc(b.t)}</h3><p><span class="lab">仮説</span>${esc(b.h)}</p><p><span class="lab">別の読み</span>${esc(b.alt)}</p><p class="q" style="border-top:1px solid var(--rule);padding-top:8px;margin-top:4px"><button class="link" data-i="${b.id}" style="all:unset;cursor:pointer;color:var(--ai);font-size:14px">この分岐の指標（${IND.filter(r=>r[0]===b.id).length}）</button></p></article>`).join('');
+  $('brGrid2').innerHTML=BR2.map(b=>`<article class="br"><div class="tag" style="color:var(--yamt);font-weight:700;font-size:13px">${esc(b.id)}</div><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p></article>`).join('');
+  const keys=['all',...new Set(IND.map(r=>r[0]))];
+  $('indChips').innerHTML=keys.map(k=>`<button data-k="${esc(k)}" aria-pressed="${st.ind===k}">${k==='all'?'すべて':esc(k)}</button>`).join('');
+  $('indChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.ind=b.dataset.k;drawBranches()});
+  document.querySelectorAll('#brGrid [data-i]').forEach(b=>b.onclick=()=>{st.ind=b.dataset.i;drawBranches();$('indChips').scrollIntoView({behavior:'smooth',block:'start'})});
+  $('indBody').innerHTML=IND.filter(r=>st.ind==='all'||r[0]===st.ind).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}${r[6]?`<div class="note">${esc(r[6])}</div>`:''}</td><td class="v">${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td></tr>`).join('');
+}
+
+/* tech */
+$('techList').innerHTML=TECH.map(t=>`<div><b>${esc(t[0])}</b><div class="note">${esc(t[2])}</div><p style="margin:4px 0 0">${esc(t[1])}</p></div>`).join('');
+$('techShift').innerHTML=SHIFT.map(s=>`<div><b>${esc(s[0])}</b>　${esc(s[1])}</div>`).join('');
+
+/* report */
+$('books').innerHTML=[['はじめに・1章','この研究は何か','なぜやるか、何を問うか、予測とどう違うか。'],['2章','技術によって変わるもの','技術ごとに、いまどこまで確かめられているかと、置いた仮定。'],['3章','六つのテーマと十八の世界','同じ人の暮らしを、成長、崩壊、統制で描き分ける。'],['4章','重要な分岐と兆し','分岐の仮説と、原典で確かめた定点観測の指標。'],['5章','方法と限界','どう作ったか、何が足りないか、4月までにどう質を上げるか。']]
+ .map(b=>`<div class="book"><div class="no">${b[0]}</div><h3>${b[1]}</h3><p>${b[2]}</p><div class="st">2026年12月　叩き台／2027年4月　途中の版</div></div>`).join('');
+
+/* voice */
+try{$('hope').value=localStorage.getItem('tk2-hope')||'';$('fear').value=localStorage.getItem('tk2-fear')||''}catch(e){}
+$('voice').addEventListener('submit',e=>{e.preventDefault();try{localStorage.setItem('tk2-hope',$('hope').value);localStorage.setItem('tk2-fear',$('fear').value);$('saved').textContent='答えをこの画面に残しました。どこにも送られていません。'}catch(err){$('saved').textContent='この画面では残せませんでした。'}});
+$('clear').onclick=()=>{$('hope').value='';$('fear').value='';try{localStorage.removeItem('tk2-hope');localStorage.removeItem('tk2-fear')}catch(e){};$('saved').textContent='消しました。'};
+
+/* routing */
+const views=['top','vision','themes','branches','questions','tech','report','join'];
+function route(){
+  const h=location.hash.slice(1),v=views.includes(h)?h:'top';
+  views.forEach(x=>$('v-'+x).hidden=x!==v);
+  document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='top')drawChart();if(v==='vision')drawVision();if(v==='themes')drawThemes();if(v==='branches')drawBranches();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+
+</body>
+</html>
